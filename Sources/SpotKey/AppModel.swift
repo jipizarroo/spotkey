@@ -52,19 +52,28 @@ final class AppModel {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(3), tolerance: .seconds(1))
                 self?.refresh()
+                // Off the main actor: a slow reply must not delay media keys.
+                let login = await Task.detached { SMAppService.mainApp.status }.value
+                if let self, login != self.loginStatus { self.loginStatus = login }
             }
         }
     }
 
+    /// SMAppService isn't observable, so keep a copy for the menu to track.
+    private var loginStatus = SMAppService.mainApp.status
+
     var opensAtLogin: Bool {
-        get { SMAppService.mainApp.status == .enabled }
+        get { loginStatus == .enabled }
         set {
             do {
                 if newValue { try SMAppService.mainApp.register() }
                 else { try SMAppService.mainApp.unregister() }
             } catch {
-                SMAppService.openSystemSettingsLoginItems()
+                NSLog("SpotKey: couldn't change Open at Login: %@", error.localizedDescription)
             }
+            loginStatus = SMAppService.mainApp.status
+            // macOS may want the user to approve it there.
+            if opensAtLogin != newValue { SMAppService.openSystemSettingsLoginItems() }
         }
     }
 
