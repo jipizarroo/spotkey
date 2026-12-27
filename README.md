@@ -8,14 +8,16 @@ Do your Mac's play/pause keys control YouTube, Chrome or Apple Music instead of 
 
 ## Install
 
-You need macOS 26 or later, the Spotify desktop app, and Swift 6.2 or later (included in Apple's Command Line Tools: `xcode-select --install`).
+You need macOS 26 or later and the Spotify desktop app. It's free, and you don't need to know how to code:
+
+- **[Step-by-step guide](INSTALL.md#i-dont-code)**: copy and paste a few commands.
+- **[Use an AI agent](INSTALL.md#let-an-ai-agent-do-it)**: give Claude Code, Codex or a similar agent a ready-made prompt.
+
+Already have Swift 6.2 or later?
 
 ```sh
-git clone https://github.com/jipizarroo/spotkey.git
-cd spotkey
-./build.sh
-cp -R build/SpotKey.app /Applications/
-open /Applications/SpotKey.app
+git clone https://github.com/jipizarroo/spotkey.git && cd spotkey
+./build.sh && cp -R build/SpotKey.app /Applications/ && open /Applications/SpotKey.app
 ```
 
 When macOS asks, allow **Accessibility** (to receive the media keys) and **control of Spotify** (to send it commands).
