@@ -36,3 +36,11 @@ Run the tests with `./test.sh`.
 ## Contributing
 
 This is a personal project and doesn't accept pull requests. Feel free to fork it.
+
+## Credits
+
+SpotKey was inspired by [Beardie](https://github.com/vityevato/beardie) by Roman Sokolov, which controls many media players and browsers from the keyboard. If you need more than Spotify, try it. SpotKey is a separate implementation and doesn't include Beardie's code.
+
+## License
+
+[MIT](LICENSE)
